@@ -108,7 +108,11 @@ if (hero) {
   // early and never reached the real ending, which looked like the roof
   // separating again but was really just a truncated/imprecise sample.)
   const FRAME_COUNT = 48;
-  const FRAME_PATH = i => `/assets/frames/frame-${String(i).padStart(3, '0')}.jpg`;
+  // Relative, not root-absolute: this only ever runs on index.html (gated on
+  // #hero existing, see above), which is always at the site root, so the
+  // path resolves correctly regardless of what subpath the site is hosted
+  // under (a GitHub Pages project site, a custom domain, etc.).
+  const FRAME_PATH = i => `assets/frames/frame-${String(i).padStart(3, '0')}.jpg`;
   const FOG_START = 0.7; // scroll progress where the fog starts thickening into the next section
   const FOG_BASE_OPACITY = 0.4;
   const INTRO_FOG_END = 0.12; // scroll progress by which the intro cover has fully lifted
