@@ -1,0 +1,7 @@
+.DS_Store
+
+# Source video and backup frame extractions — not used by the live site
+# (the hero scroll animation uses the extracted assets/frames/ JPEGs instead)
+assets/video/
+assets/frames.bak/
+assets/frames.bak2/
